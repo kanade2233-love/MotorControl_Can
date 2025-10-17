@@ -1,0 +1,4 @@
+/home/wheeltec/controlcan1/controlcan/build/CMakeFiles/CANViewer.dir
+/home/wheeltec/controlcan1/controlcan/build/CMakeFiles/edit_cache.dir
+/home/wheeltec/controlcan1/controlcan/build/CMakeFiles/rebuild_cache.dir
+/home/wheeltec/controlcan1/controlcan/build/CMakeFiles/CANViewer_autogen.dir

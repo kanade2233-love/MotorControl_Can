@@ -1,0 +1,54 @@
+# Makefile for CAN Viewer with Motor Control
+
+# 编译器设置
+CXX = g++
+CXXFLAGS = -std=c++11 -Wall -fPIC
+
+# Qt设置
+QT_INCLUDES = $(shell pkg-config --cflags Qt5Core Qt5Widgets Qt5Gui)
+QT_LIBS = $(shell pkg-config --libs Qt5Core Qt5Widgets Qt5Gui)
+
+# 项目文件
+SOURCES = main.cpp mainwindow.cpp canthread.cpp canmodel.cpp motorcontrolwidget.cpp
+HEADERS = mainwindow.h canthread.h canmodel.h motorcontrolwidget.h controlcan.h
+OBJECTS = $(SOURCES:.cpp=.o)
+
+# 目标文件
+TARGET = main
+
+# 库文件
+CAN_LIB = libcontrolcan.so
+
+# 默认目标
+all: $(TARGET)
+
+# 链接目标
+$(TARGET): $(OBJECTS)
+	$(CXX) $(OBJECTS) -o $(TARGET) $(QT_LIBS) $(CAN_LIB) -lpthread
+
+# 编译源文件
+%.o: %.cpp $(HEADERS)
+	$(CXX) $(CXXFLAGS) $(QT_INCLUDES) -c $< -o $@
+
+# 清理
+clean:
+	rm -f $(OBJECTS) $(TARGET)
+
+# 安装
+install: $(TARGET)
+	cp $(TARGET) /usr/local/bin/
+
+# 调试版本
+debug: CXXFLAGS += -g -DDEBUG
+debug: $(TARGET)
+
+# 发布版本
+release: CXXFLAGS += -O2 -DNDEBUG
+release: $(TARGET)
+
+.PHONY: all clean install debug release
+
+
+
+
+
